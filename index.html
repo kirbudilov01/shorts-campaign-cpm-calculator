@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorts campaign CPM calculator: budget to verified views, fees and payouts</title>
+<meta name="description" content="Free calculator for pay-per-view short-video (clipping, UGC) campaigns: how many verified views a budget buys at a given CPM, what platform fees do to the effective cost, what creators take home, and how fraud filtering, per-clip caps and minimum view thresholds change the math.">
+<link rel="canonical" href="https://kirbudilov01.github.io/shorts-campaign-cpm-calculator/">
+<style>
+:root{--fg:#17151f;--muted:#5d5a6b;--line:#e3e0ec;--accent:#6d4aff;--bg:#fbfaff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}h1{font-size:1.7rem;line-height:1.2;margin:0 0 8px}h2{font-size:1.15rem;margin:32px 0 8px}
+p.lead{color:var(--muted);margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{display:block;font-size:.85rem;color:var(--muted)}input,select{width:100%;padding:8px 10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:#fff}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.card b{display:block;font-size:1.35rem}.card span{font-size:.85rem;color:var(--muted)}
+.card.hl{border-color:var(--accent)}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+small,footer{color:var(--muted)}a{color:var(--accent)}footer{margin-top:40px;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Shorts campaign CPM calculator</h1>
+<p class="lead">Budget → verified views, fees, creator payouts and the views you get for free. For clipping, UGC and other pay-per-view short-video campaigns on YouTube Shorts, TikTok, Instagram Reels or X. Method and sources: <a href="https://github.com/kirbudilov01/shorts-campaign-cpm-calculator">README on GitHub</a>.</p>
+
+<div class="grid">
+  <div><label for="preset">Preset (public pricing, checked 2026-12-25)</label>
+    <select id="preset">
+      <option value="custom">Custom</option>
+      <option value="cr">Self-serve marketplace, 10% brand fee, 10% creator fee</option>
+      <option value="cs">Self-serve marketplace, 20% brand fee, 5% creator fee</option>
+      <option value="ca">Self-serve marketplace, 9% brand fee, 9% creator fee</option>
+      <option value="net">Managed network, all-in $1 CPM, no extra fee</option>
+    </select></div>
+  <div><label for="budget">Total brand spend, USD</label><input id="budget" type="number" min="0" step="50" value="1000"></div>
+  <div><label for="cpm">Rate per 1,000 paid views (CPM), USD</label><input id="cpm" type="number" min="0.01" step="0.05" value="2"></div>
+  <div><label for="bfee">Brand-side platform fee, % on top of payouts</label><input id="bfee" type="number" min="0" step="1" value="10"></div>
+  <div><label for="cfee">Creator-side fee, % of payouts</label><input id="cfee" type="number" min="0" max="100" step="1" value="10"></div>
+  <div><label for="rej">Views rejected (flagged, off-brief, removed), % of all views</label><input id="rej" type="number" min="0" max="99" step="1" value="5"></div>
+  <div><label for="cap">Views above per-clip payout caps, % of all views</label><input id="cap" type="number" min="0" max="99" step="1" value="0"></div>
+  <div><label for="thr">Views on clips below the minimum view threshold, % of all views</label><input id="thr" type="number" min="0" max="99" step="1" value="0"></div>
+</div>
+
+<div class="out">
+  <div class="card hl"><b id="o_paid">-</b><span>Paid verified views</span></div>
+  <div class="card"><b id="o_total">-</b><span>Total views generated (paid + unpaid)</span></div>
+  <div class="card hl"><b id="o_eff">-</b><span>Effective brand cost per 1,000 paid views</span></div>
+  <div class="card"><b id="o_effall">-</b><span>Effective brand cost per 1,000 total views</span></div>
+  <div class="card"><b id="o_pool">-</b><span>Payout pool (spend minus brand fee)</span></div>
+  <div class="card"><b id="o_net">-</b><span>Creators take home</span></div>
+  <div class="card"><b id="o_cnet">-</b><span>Creator net per 1,000 paid views</span></div>
+  <div class="card"><b id="o_plat">-</b><span>Platform revenue (both fees)</span></div>
+</div>
+<p><small>Estimates only. Real campaigns differ by niche, creative and platform. No provider can honestly guarantee views or sales.</small></p>
+
+<h2>Formulas</h2>
+<table>
+<tr><td>Payout pool</td><td>spend ÷ (1 + brand fee)</td></tr>
+<tr><td>Paid verified views</td><td>payout pool ÷ CPM × 1,000</td></tr>
+<tr><td>Total views generated</td><td>paid views ÷ (1 − rejected − above cap − below threshold)</td></tr>
+<tr><td>Effective brand CPM</td><td>spend ÷ paid views × 1,000</td></tr>
+<tr><td>Creators take home</td><td>payout pool × (1 − creator fee)</td></tr>
+</table>
+
+<footer>Open source (MIT, data CC0). Maintained by the team behind <a href="https://want2view.com/">WANT2VIEW</a>, a pay-per-view short-video distribution network, which is one of the providers in the dataset. Corrections: <a href="https://github.com/kirbudilov01/shorts-campaign-cpm-calculator/issues">open an issue</a>.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const presets={cr:{bfee:10,cfee:10},cs:{bfee:20,cfee:5},ca:{bfee:9,cfee:9},net:{cpm:1,bfee:0,cfee:0}};
+const usd=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:n<100?2:0});
+const num=n=>Math.round(n).toLocaleString('en-US');
+function calc(){
+  const v=k=>Math.max(0,parseFloat($(k).value)||0);
+  const spend=v('budget'),cpm=Math.max(0.01,v('cpm')),bf=v('bfee')/100,cf=Math.min(1,v('cfee')/100);
+  const unpaid=Math.min(0.99,(v('rej')+v('cap')+v('thr'))/100);
+  const pool=spend/(1+bf),paid=pool/cpm*1000,total=paid/(1-unpaid),net=pool*(1-cf);
+  $('o_paid').textContent=num(paid);$('o_total').textContent=num(total);
+  $('o_eff').textContent=paid?usd(spend/paid*1000):'-';$('o_effall').textContent=total?usd(spend/total*1000):'-';
+  $('o_pool').textContent=usd(pool);$('o_net').textContent=usd(net);
+  $('o_cnet').textContent=paid?usd(net/paid*1000):'-';$('o_plat').textContent=usd(spend-net);
+}
+$('preset').addEventListener('change',e=>{const p=presets[e.target.value];if(p)for(const k in p)$(k).value=p[k];calc();});
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{$('preset').value='custom';calc();}));
+calc();
+</script>
+</body>
+</html>
