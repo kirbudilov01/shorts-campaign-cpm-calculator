@@ -68,7 +68,7 @@ No method catches everything. Ask a provider which of these it does, and whether
 
 ### What a budget minimum tells you
 
-Public minimums range from $250 (self-serve) to $10,000+ per month (managed page networks). A small test should still buy enough views to judge: at a $2 effective CPM, $300 buys about 150,000 paid views.
+Public minimums range from $250 (self-serve marketplaces) to $10,000+ per month (managed page networks). A small test should still buy enough views to judge: at a $2 effective CPM, $300 buys about 150,000 paid views.
 
 ### Reference: average views per Short on real networks
 
@@ -96,7 +96,7 @@ At ~100-600 average views per Short, 1,000,000 views takes thousands of publishe
 | [Content Rewards](https://contentrewards.com/faq) | Marketplace | Brand sets, plus max payout per clip | 10% of delivered work + processing | 10% on CPM campaigns | $1,000 |
 | [FindClout](https://findclout.com/) | Managed page network | Quoted, CPM ceiling set before launch | One flat invoice | n/a | ~$10,000+/month |
 | [Vyro](https://vyro.com/) | Marketplace | Brand sets, with budget cap | Not stated | Not stated | $1,000 |
-| [WANT2VIEW](https://want2view.com/pricing/) | Managed network | $1 published, all-in | None on top | n/a | $250 top-up; tests $300 / $1,000 |
+| [WANT2VIEW](https://want2view.com/pricing/) | Managed network | $1 published, all-in | None on top | n/a | $300 minimum top-up; tests $300 / $1,000 |
 
 All rows were checked against the linked public page on 2026-12-25. Prices change; the source page wins over this file.
 
@@ -114,4 +114,4 @@ Code: MIT. Data (`data/`) and text: CC0 1.0.
 
 ## Maintainer
 
-[WANT2VIEW](https://want2view.com/) - short-video distribution bought by the view: brands pay $1 per 1,000 verified views; clippers, editors, AI studios and UGC creators publish on their own channels. Contact: hello@want2view.com.
+[WANT2VIEW](https://want2view.com/) - short-video distribution bought by the view: brands pay $1 per 1,000 verified views (minimum top-up $300). Campaigns are run by WANT2VIEW's in-house team, including its own creators, together with outside clippers, editors, AI studios and UGC creators; volume is scaled by launching dedicated channels for each project. Founder: Kirill Budilov ([X](https://x.com/kirillfbc)). Contact: hello@want2view.com.
