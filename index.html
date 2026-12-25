@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shorts campaign CPM calculator: budget to verified views, fees and payouts</title>
+<title>Shorts campaign CPM calculator: budget to verified views, fees, payouts, clicks and leads</title>
 <meta name="description" content="Free calculator for pay-per-view short-video (clipping, UGC) campaigns: how many verified views a budget buys at a given CPM, what platform fees do to the effective cost, what creators take home, and how fraud filtering, per-clip caps and minimum view thresholds change the math.">
 <link rel="canonical" href="https://kirbudilov01.github.io/shorts-campaign-cpm-calculator/">
 <style>
@@ -16,6 +16,9 @@ label{display:block;font-size:.85rem;color:var(--muted)}input,select{width:100%;
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.card b{display:block;font-size:1.35rem}.card span{font-size:.85rem;color:var(--muted)}
 .card.hl{border-color:var(--accent)}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 small,footer{color:var(--muted)}a{color:var(--accent)}footer{margin-top:40px;font-size:.85rem}
+.tldr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:28px 0}.src{color:var(--muted);font-size:.85rem}
+.fc input[type=range]{width:100%;accent-color:var(--accent)}.fc label{margin:10px 0 2px;font-weight:600}.fc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 18px}
+.fc .val{color:var(--accent);font-weight:700}.tw{overflow-x:auto}td.n,th.n{text-align:right;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -53,6 +56,36 @@ small,footer{color:var(--muted)}a{color:var(--accent)}footer{margin-top:40px;fon
 </div>
 <p><small>Estimates only. Real campaigns differ by niche, creative and platform. No provider can honestly guarantee views or sales.</small></p>
 
+<div class="tldr fc" id="forecast">
+<h2 style="margin-top:4px">Forecast: views → link clicks → leads or sales</h2>
+<div class="row">
+<div><label for="fb">Budget, $ (from $300)</label><input id="fb" type="number" min="300" step="50" value="300"></div>
+<div><label for="fn">Niche</label><select id="fn"><option value="saas">SaaS / apps</option><option value="trading">Trading / finance education</option><option value="course">Online courses / coaching</option><option value="ecommerce">E-commerce</option><option value="fitness">Fitness / health</option><option value="realestate">Real estate (thin data)</option><option value="crypto">Crypto (thin data)</option><option value="general">General</option></select></div>
+<div><label for="fp">Product price, $ (optional)</label><input id="fp" type="number" min="0" step="1" placeholder="e.g. 49"></div>
+</div>
+<label for="fc1">Click rate, views → link clicks: <span class="val" id="fc1v"></span></label><input id="fc1" type="range" min="0.002" max="0.5" step="0.001">
+<label for="fc2">Conversion rate, clicks → <span id="fu1">leads</span>: <span class="val" id="fc2v"></span></label><input id="fc2" type="range" min="0.5" max="25" step="0.1">
+<p class="src">Sliders set the base scenario (prefilled by niche). Low and high keep the spread of the benchmarks. Price per 1,000 verified views: $1.</p>
+<div class="tw"><table id="ft"></table></div>
+<p class="src"><strong>Estimates, not a guarantee.</strong> Views are the maximum your budget buys at $1 per 1,000 verified views; you pay only for counted views.</p>
+</div>
+<script>
+(function(){var F={"ctr": {"low": 0.0001, "base": 0.00014, "high": 0.001}, "presets": {"saas": {"label": "SaaS / apps", "unit": "sign-ups", "cvr": [0.029, 0.038, 0.085]}, "trading": {"label": "Trading / finance education", "unit": "leads", "cvr": [0.026, 0.039, 0.083]}, "course": {"label": "Online courses / coaching", "unit": "leads", "cvr": [0.049, 0.084, 0.183]}, "ecommerce": {"label": "E-commerce", "unit": "sales", "cvr": [0.013, 0.02, 0.042]}, "fitness": {"label": "Fitness / health", "unit": "leads", "cvr": [0.042, 0.051, 0.082]}, "realestate": {"label": "Real estate (thin data)", "unit": "leads", "cvr": [0.019, 0.037, 0.05]}, "crypto": {"label": "Crypto (thin data)", "unit": "leads", "cvr": [0.02, 0.039, 0.06]}, "general": {"label": "General", "unit": "leads", "cvr": [0.042, 0.066, 0.0818]}}};
+var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search);
+function fmt(x){return Math.round(x).toLocaleString("en-US")}function money(x){return isFinite(x)?(x<100?"$"+x.toFixed(2):"$"+fmt(x)):"—"}
+function pct(x){return (+(x*100).toFixed(3))+"%"}
+function preset(){var p=F.presets[$("fn").value];$("fc1").value=(F.ctr.base*100).toFixed(3);$("fc2").value=(p.cvr[1]*100).toFixed(1);calc()}
+function calc(){var p=F.presets[$("fn").value],B=Math.max(+$("fb").value||0,0),price=+$("fp").value||0,
+c=(+$("fc1").value)/100,v=(+$("fc2").value)/100,views=B*1000,u=p.unit;$("fu1").textContent=u;$("fc1v").textContent=pct(c);$("fc2v").textContent=pct(v);
+var S=[["Low",c*F.ctr.low/F.ctr.base,v*p.cvr[0]/p.cvr[1]],["Base",c,v],["High",c*F.ctr.high/F.ctr.base,v*p.cvr[2]/p.cvr[1]]];
+var h="<tr><th>Scenario</th><th class='n'>Views</th><th class='n'>Clicks</th><th class='n'>"+u.charAt(0).toUpperCase()+u.slice(1)+"</th><th class='n'>Cost / click</th><th class='n'>Cost / "+u.replace(/s$/,"")+"</th>"+(price?"<th class='n'>Revenue</th>":"")+"</tr>";
+S.forEach(function(s){var cl=views*s[1],cv=cl*Math.min(s[2],1);h+="<tr><td>"+s[0]+" <span class='src'>("+pct(s[1])+" · "+pct(Math.min(s[2],1))+")</span></td><td class='n'>"+fmt(views)+"</td><td class='n'>"+fmt(cl)+"</td><td class='n'>"+(cv<10?cv.toFixed(1):fmt(cv))+"</td><td class='n'>"+money(cl>=0.5?B/cl:NaN)+"</td><td class='n'>"+money(cv>=0.05?B/cv:NaN)+"</td>"+(price?"<td class='n'>"+money(cv*price)+"</td>":"")+"</tr>"});
+$("ft").innerHTML=h}
+if(F.presets[q.get("niche")])$("fn").value=q.get("niche");else $("fn").value="general";
+if(+q.get("budget")>0)$("fb").value=q.get("budget");if(+q.get("price")>0)$("fp").value=q.get("price");
+$("fn").addEventListener("change",preset);["fb","fp","fc1","fc2"].forEach(function(i){$(i).addEventListener("input",calc)});preset();})();
+</script><h2>Methodology: where the rates come from</h2><p>No public benchmark exists for clicks from organic YouTube Shorts to an external link, so the click rate rests on our own measured campaign. <strong>Our measured click rate (≈0.014%) is far below paid Shorts ad CTR (0.1–0.5%).</strong> Conversion rates are landing-page and search benchmarks from warm or intent traffic; cold Shorts viewers usually convert lower. Treat every output as an estimate, not a guarantee. Once your campaign has tracked links, use your own measured rates.</p><div class='tw'><table><tr><th>Step / niche</th><th>Low</th><th>Base</th><th>High</th><th>Backing</th></tr><tr><td>Views → link clicks (all niches)</td><td>0.01%</td><td>0.014%</td><td>0.1%</td><td class='src'>Base = WANT2VIEW measured (≈400,000 views → 55 clicks). Low = judgment just below it. High = floor of paid Shorts ad CTR (0.1–0.5%, Focus Digital) — a paid, per-impression metric we have not reached organically.</td></tr><tr><td>SaaS / apps → sign-ups</td><td>2.9%</td><td>3.8%</td><td>8.5%</td><td class='src'>Unbounce SaaS paid social / SaaS median / First Page Sage opt-in trial (organic)</td></tr><tr><td>Trading / finance education → leads</td><td>2.6%</td><td>3.9%</td><td>8.3%</td><td class='src'>LocaliQ finance &amp; insurance / Unbounce investing / Unbounce financial services</td></tr><tr><td>Online courses / coaching → leads</td><td>4.9%</td><td>8.4%</td><td>18.3%</td><td class='src'>Unbounce tutoring / education median / online course pages</td></tr><tr><td>E-commerce → sales</td><td>1.3%</td><td>2.0%</td><td>4.2%</td><td class='src'>Littledata (Shopify) / Contentsquare mobile / Unbounce ecommerce</td></tr><tr><td>Fitness / health → leads</td><td>4.2%</td><td>5.1%</td><td>8.2%</td><td class='src'>Unbounce fitness &amp; nutrition / healthcare / wellness</td></tr><tr><td>Real estate → leads</td><td>1.9%</td><td>3.7%</td><td>5%</td><td class='src'>Base: LocaliQ real estate (paid search). Low/high: our judgment — thin data</td></tr><tr><td>Crypto → leads</td><td>2%</td><td>3.9%</td><td>6%</td><td class='src'>No crypto-specific source; base reuses Unbounce investing. Low/high: our judgment — thin data</td></tr><tr><td>General → leads</td><td>4.2%</td><td>6.6%</td><td>8.18%</td><td class='src'>Unbounce ecommerce / Unbounce all-industry median / LocaliQ all-industry</td></tr></table></div><ul class='src'><li>WANT2VIEW, founder&#x27;s X article “400K views, 55 clicks” — ~400,000 views of 1,000+ Shorts for a fintech app, 55 tracked link clicks (≈0.014%) — <a href="https://x.com/kirillfbc/status/2132787500137791542" rel="nofollow noopener">https://x.com/kirillfbc/status/2132787500137791542</a>, 2026-12-15</li><li>Focus Digital, average YouTube CTR benchmarks — Shorts ads CTR 0.1–0.5% (paid, per impression) — <a href="https://focus-digital.co/average-youtube-ctr-organic-paid-benchmarks-2025/" rel="nofollow noopener">https://focus-digital.co/average-youtube-ctr-organic-paid-benchmarks-2025/</a>, 2026-09-11</li><li>Unbounce, Conversion Benchmark Report — landing-page median conversion by industry (464M+ visits, Jul 2023–Jul 2024) — <a href="https://unbounce.com/conversion-benchmark-report/" rel="nofollow noopener">https://unbounce.com/conversion-benchmark-report/</a>, 2024</li><li>LocaliQ, search advertising benchmarks — conversion rate by industry — <a href="https://localiq.com/blog/search-advertising-benchmarks/" rel="nofollow noopener">https://localiq.com/blog/search-advertising-benchmarks/</a>, 2026-06-01</li><li>Shopify, ecommerce benchmarks (Littledata: average store conversion 1.3%) — <a href="https://www.shopify.com/blog/ecommerce-benchmarks" rel="nofollow noopener">https://www.shopify.com/blog/ecommerce-benchmarks</a>, 2026-11</li><li>Shopify, ecommerce conversion rate (Contentsquare: mobile 2%) — <a href="https://www.shopify.com/blog/ecommerce-conversion-rate" rel="nofollow noopener">https://www.shopify.com/blog/ecommerce-conversion-rate</a>, 2026-08-22</li><li>First Page Sage, SaaS free trial conversion benchmarks (opt-in trial 8.5% organic) — <a href="https://firstpagesage.com/seo-blog/saas-free-trial-conversion-rate-benchmarks/" rel="nofollow noopener">https://firstpagesage.com/seo-blog/saas-free-trial-conversion-rate-benchmarks/</a>, 2025-09-05</li></ul>
+<p><small>Want these numbers for your own niche from live YouTube data? Run the free Shorts audit: <a href="https://want2view.com/audit/">want2view.com/audit</a>.</small></p>
 <h2>Formulas</h2>
 <table>
 <tr><td>Payout pool</td><td>spend ÷ (1 + brand fee)</td></tr>

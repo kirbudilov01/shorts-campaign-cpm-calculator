@@ -13,6 +13,34 @@ It answers the questions brands and clippers ask before a campaign:
 
 > Disclosure: maintained by the team behind [WANT2VIEW](https://want2view.com/), a pay-per-view short-video distribution network that appears in the dataset. Competitor data is copied from their own public pages with links, so you can check it. Corrections from anyone, including listed companies, are welcome.
 
+## Forecast: views → link clicks → leads or sales
+
+The page also estimates what verified views turn into: **clicks = views × click rate**, **conversions = clicks × conversion rate**, cost per click = spend ÷ clicks, cost per conversion = spend ÷ conversions, revenue = conversions × price. Low / base / high scenarios; the sliders set the base case and low/high keep the benchmark spread. **Every output is an estimate, not a guarantee.**
+
+No public benchmark exists for clicks from organic YouTube Shorts to an external link. The base click rate is WANT2VIEW's own measured campaign (≈400,000 views → 55 tracked clicks, ≈0.014%), which is far below paid Shorts ad CTR (0.1–0.5% per impression). Conversion rates are landing-page and search benchmarks from warmer traffic; cold Shorts viewers usually convert lower.
+
+| Step / niche | Low | Base | High | Backing |
+|---|---|---|---|---|
+| Views → link clicks (all niches) | 0.01% | 0.014% | 0.1% | Base = WANT2VIEW measured (≈400,000 views → 55 clicks). Low = judgment just below it. High = floor of paid Shorts ad CTR (0.1–0.5%, Focus Digital) — a paid, per-impression metric we have not reached organically. |
+| SaaS / apps → sign-ups | 2.9% | 3.8% | 8.5% | Unbounce SaaS paid social / SaaS median / First Page Sage opt-in trial (organic) |
+| Trading / finance education → leads | 2.6% | 3.9% | 8.3% | LocaliQ finance & insurance / Unbounce investing / Unbounce financial services |
+| Online courses / coaching → leads | 4.9% | 8.4% | 18.3% | Unbounce tutoring / education median / online course pages |
+| E-commerce → sales | 1.3% | 2.0% | 4.2% | Littledata (Shopify) / Contentsquare mobile / Unbounce ecommerce |
+| Fitness / health → leads | 4.2% | 5.1% | 8.2% | Unbounce fitness & nutrition / healthcare / wellness |
+| Real estate → leads | 1.9% | 3.7% | 5% | Base: LocaliQ real estate (paid search). Low/high: our judgment — thin data |
+| Crypto → leads | 2% | 3.9% | 6% | No crypto-specific source; base reuses Unbounce investing. Low/high: our judgment — thin data |
+| General → leads | 4.2% | 6.6% | 8.18% | Unbounce ecommerce / Unbounce all-industry median / LocaliQ all-industry |
+
+Sources:
+
+- WANT2VIEW, founder's X article “400K views, 55 clicks” — ~400,000 views of 1,000+ Shorts for a fintech app, 55 tracked link clicks (≈0.014%) — https://x.com/kirillfbc/status/2132787500137791542, 2026-12-15
+- Focus Digital, average YouTube CTR benchmarks — Shorts ads CTR 0.1–0.5% (paid, per impression) — https://focus-digital.co/average-youtube-ctr-organic-paid-benchmarks-2025/, 2026-09-11
+- Unbounce, Conversion Benchmark Report — landing-page median conversion by industry (464M+ visits, Jul 2023–Jul 2024) — https://unbounce.com/conversion-benchmark-report/, 2024
+- LocaliQ, search advertising benchmarks — conversion rate by industry — https://localiq.com/blog/search-advertising-benchmarks/, 2026-06-01
+- Shopify, ecommerce benchmarks (Littledata: average store conversion 1.3%) — https://www.shopify.com/blog/ecommerce-benchmarks, 2026-11
+- Shopify, ecommerce conversion rate (Contentsquare: mobile 2%) — https://www.shopify.com/blog/ecommerce-conversion-rate, 2026-08-22
+- First Page Sage, SaaS free trial conversion benchmarks (opt-in trial 8.5% organic) — https://firstpagesage.com/seo-blog/saas-free-trial-conversion-rate-benchmarks/, 2025-09-05
+
 ## Methodology
 
 ### Terms
